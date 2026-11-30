@@ -1,0 +1,107 @@
+{% extends "base.html" %}
+{% block title %}Bean Ballot | Vote for your favourite coffee{% endblock %}
+{% block content %}
+<section class="hero">
+  <div class="container">
+    <div class="row align-items-center g-4">
+      <div class="col-lg-6" id="popular">
+        <h1 class="display-4">Which coffee deserves your vote?</h1>
+        <p class="lead">Taste your way through seven brews, then cast your vote. Results update the moment you do.</p>
+        <a href="#menu" class="btn btn-roast btn-lg">Start voting</a>
+      </div>
+      <div class="col-lg-6">
+        <div class="popular-card" id="popularCard" aria-live="polite"><div class="placeholder-glow p-5"><span class="placeholder col-12 py-5"></span></div></div>
+      </div>
+    </div>
+    <div class="row g-3 mt-4" id="stats"></div>
+  </div>
+</section>
+
+<section class="py-5" id="leaderboard">
+  <div class="container">
+    <h2 class="section-title">Top 3 leaderboard</h2>
+    <div class="row g-3" id="leaderboardList"></div>
+  </div>
+</section>
+
+<section class="pb-5" id="menu">
+  <div class="container">
+    <h2 class="section-title">The menu</h2>
+    <div class="row g-2 align-items-center mb-4">
+      <div class="col-md-6">
+        <div class="input-group search-box">
+          <span class="input-group-text"><i class="fa-solid fa-magnifying-glass"></i></span>
+          <input type="search" id="search" class="form-control" placeholder="Search coffees" aria-label="Search coffees">
+        </div>
+      </div>
+      <div class="col-md-3">
+        <select id="sort" class="form-select" aria-label="Sort coffees">
+          <option value="default">Menu order</option>
+          <option value="popular">Most popular first</option>
+          <option value="name">Name A to Z</option>
+        </select>
+      </div>
+      <div class="col-md-3 text-md-end small text-muted" id="resultCount"></div>
+    </div>
+    <div class="d-flex flex-wrap gap-2 mb-4" id="categories"></div>
+    <div class="row g-4" id="coffeeGrid"></div>
+  </div>
+</section>
+
+<div class="modal fade" id="accountModal" tabindex="-1" aria-labelledby="accountTitle" aria-hidden="true">
+  <div class="modal-dialog modal-dialog-centered">
+    <div class="modal-content app-modal">
+      <div class="modal-header"><h2 class="h5 modal-title" id="accountTitle">Sign in</h2><button type="button" class="btn-close" data-bs-dismiss="modal"></button></div>
+      <div class="modal-body">
+        <div id="authSignedIn" class="d-none text-center">
+          <i class="fa-solid fa-circle-user display-5 text-muted"></i>
+          <p class="mt-3 mb-1">Signed in as <strong id="accountName"></strong></p>
+          <button id="logoutButton" class="btn btn-roast mt-2">Sign out</button>
+        </div>
+        <form id="authForm">
+          <label class="form-label" for="authUsername">Username</label>
+          <input class="form-control mb-3" id="authUsername" autocomplete="username" minlength="3" maxlength="30" required>
+          <label class="form-label" for="authPassword">Password</label>
+          <input type="password" class="form-control mb-3" id="authPassword" autocomplete="current-password" minlength="6" required>
+          <button class="btn btn-roast w-100" type="submit" id="authSubmit">Sign in</button>
+        </form>
+        <button class="btn btn-link w-100 mt-2" id="authModeButton" type="button">Create an account</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="modal fade" id="reviewModal" tabindex="-1" aria-labelledby="reviewTitle" aria-hidden="true">
+  <div class="modal-dialog modal-dialog-centered">
+    <div class="modal-content app-modal">
+      <div class="modal-header"><h2 class="h5 modal-title" id="reviewTitle">Write a review</h2><button type="button" class="btn-close" data-bs-dismiss="modal"></button></div>
+      <div class="modal-body">
+        <input type="hidden" id="reviewCoffeeId">
+        <div class="mb-3" id="starPicker" aria-label="Rating"></div>
+        <textarea class="form-control" id="reviewComment" rows="4" maxlength="500" minlength="3" placeholder="Share your tasting notes..." required></textarea>
+        <button class="btn btn-roast w-100 mt-3" id="saveReviewButton">Save review</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="modal fade" id="adminModal" tabindex="-1" aria-labelledby="adminTitle" aria-hidden="true">
+  <div class="modal-dialog modal-lg modal-dialog-centered">
+    <div class="modal-content app-modal">
+      <div class="modal-header"><h2 class="h5 modal-title" id="adminTitle">Coffee admin</h2><button type="button" class="btn-close" data-bs-dismiss="modal"></button></div>
+      <div class="modal-body">
+        <div class="row g-3 mb-4" id="analytics"></div>
+        <form id="coffeeForm" class="row g-3">
+          <input type="hidden" id="coffeeId">
+          <div class="col-md-6"><label class="form-label" for="coffeeName">Name</label><input class="form-control" id="coffeeName" required></div>
+          <div class="col-md-6"><label class="form-label" for="coffeeCategory">Category</label><input class="form-control" id="coffeeCategory" required></div>
+          <div class="col-12"><label class="form-label" for="coffeeDescription">Description</label><textarea class="form-control" id="coffeeDescription" rows="3" required></textarea></div>
+          <div class="col-md-8"><label class="form-label" for="coffeeImage">Image upload</label><input class="form-control" type="file" id="coffeeImage" accept="image/png,image/jpeg,image/webp,image/gif"></div>
+          <div class="col-md-4 d-flex align-items-end"><button class="btn btn-roast w-100" type="submit" id="coffeeSaveButton">Add coffee</button></div>
+        </form>
+        <div class="table-responsive mt-4"><table class="table align-middle"><thead><tr><th>Coffee</th><th>Category</th><th>Votes</th><th></th></tr></thead><tbody id="adminCoffeeTable"></tbody></table></div>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}
